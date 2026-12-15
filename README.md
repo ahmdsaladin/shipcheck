@@ -1,11 +1,15 @@
 # shipcheck
 
-Pre-ship checks for static sites. It answers the questions a site can fail silently on:
+[![ci](https://github.com/ahmdsaladin/shipcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmdsaladin/shipcheck/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-MIT-1b1a17)](LICENSE) ![node](https://img.shields.io/badge/node-20%2B-1b1a17)
+
+**Pre-ship checks for static sites.** It answers the questions a site can fail silently on:
 
 - Can every form actually deliver the data it collects?
 - Does a missing URL return a real 404, or a page that says 200?
 - Do right-to-left pages mirror properly, or are they held together with `margin-left` overrides?
 - Do the internal links, images and meta tags hold up?
+
+[**See a sample report ->**](https://ahmdsaladin.github.io/shipcheck/) · [Install](#install) · [What it checks](#what-it-checks) · [How it differs from the tools you already have](#how-it-differs-from-the-tools-you-already-have)
 
 ```bash
 npx shipcheck https://example.com
@@ -50,6 +54,13 @@ A form that states out loud that it is a demo ("design study: nothing is transmi
 - The RTL check is a heuristic over CSS text. It finds physical properties; it cannot tell you a specific component looks wrong. Look at the page.
 - The form check is static analysis of the page and its scripts. It proves a form *can* send somewhere, not that the endpoint works. Send yourself a test submission before you call a form done.
 - No visual regression, no performance budget, no accessibility audit beyond alt text, labels and `lang`.
+
+## Install
+
+```bash
+npx shipcheck <url|dir>        # no install
+npm i -g shipcheck             # or global
+```
 
 ## Usage
 
