@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote — Kavra Freight</title>
+<meta name="description" content="Request an ocean, air, road or customs quote. Rates priced line by line, transit and cut-off in writing, answered within four working hours.">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<h1>Request a quote</h1>
+<form class="form" id="quote-form" data-validate novalidate aria-label="Quote request">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+  <label for="cargo">Cargo</label>
+  <input id="cargo" name="cargo" type="text">
+  <button type="submit">Send request</button>
+</form>
+<p class="form-success" role="status" hidden>Thank you — your request has been sent.</p>
+<script>
+  // design study: nothing is transmitted.
+  const form = document.getElementById('quote-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    document.querySelector('.form-success').hidden = false;
+  });
+</script>
+</body>
+</html>

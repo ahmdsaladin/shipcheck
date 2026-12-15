@@ -1,0 +1,35 @@
+{
+  "name": "shipcheck",
+  "version": "0.1.0",
+  "description": "Pre-ship QA for static sites: broken links, fake 404s, forms that cannot submit, RTL breakage.",
+  "type": "module",
+  "bin": {
+    "shipcheck": "bin/shipcheck.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node bin/shipcheck.js"
+  },
+  "keywords": [
+    "qa",
+    "static-site",
+    "preflight",
+    "rtl",
+    "arabic",
+    "forms",
+    "link-checker"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}
