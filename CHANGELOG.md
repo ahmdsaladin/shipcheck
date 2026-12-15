@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- `forms`: the "the page says it is a demo" allowance now matches the way templates actually say it. It needs the demo word and a nothing-was-sent phrase in the same sentence, or an outright self-declaration in the page's own script ("This is a template demo."), so a stray "demo" in a footer still cannot excuse a form that fakes a thank-you. Six honest, live template builds were being failed by the old detector, which is how a gate gets ignored.
+- 12 tests, including a fixture built from the compound notice ("This is a template demo. Connect your form endpoint…") that the old detector missed.
+
+
 ## 0.2.0
 
 - New `assets-refs` check: every stylesheet, script, image, favicon, media file and `url()` inside a stylesheet must resolve, relative to the file that references it, to something in the build. This is the class of fault that passes a screenshot, a link check and an eyeball, and only shows up as a 404 in a server log.

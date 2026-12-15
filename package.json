@@ -1,6 +1,6 @@
 {
   "name": "shipcheck",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Pre-ship QA for static sites: broken links, fake 404s, forms that cannot submit, RTL breakage.",
   "type": "module",
   "bin": {

@@ -126,6 +126,14 @@ test('a form that says out loud it is a demo is a note, not an error', async () 
   assert.equal(code, 0);
 });
 
+test('a compound demo notice ("This is a template demo. Connect your endpoint…") is a note too', async () => {
+  const { code, report } = await runJson([fixture('honest-demo-compound')]);
+  const formFindings = report.findings.filter((f) => f.check === 'forms');
+  assert.equal(formFindings.filter((f) => f.severity === 'error').length, 0, JSON.stringify(formFindings, null, 2));
+  assert.ok(formFindings.some((f) => f.severity === 'info' && /says it is a demo/.test(f.message)), JSON.stringify(formFindings));
+  assert.equal(code, 0);
+});
+
 test('a stylesheet that points at a font missing from the build is an error', async () => {
   const { code, report } = await runJson([fixture('missing-assets')]);
   assert.equal(code, 1);
