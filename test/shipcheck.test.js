@@ -125,3 +125,18 @@ test('a form that says out loud it is a demo is a note, not an error', async () 
   assert.equal(formFindings.filter((f) => f.severity === 'error').length, 0);
   assert.equal(code, 0);
 });
+
+test('a stylesheet that points at a font missing from the build is an error', async () => {
+  const { code, report } = await runJson([fixture('missing-assets')]);
+  assert.equal(code, 1);
+  const refs = report.findings.filter((f) => f.check === 'assets-refs' && f.severity === 'error');
+  assert.ok(refs.some((f) => /font|brand\.woff2|stylesheet references/.test(`${f.message} ${f.evidence || ''}`)), JSON.stringify(refs, null, 2));
+  assert.ok(refs.some((f) => /hero\.jpg/.test(f.evidence || '')), JSON.stringify(refs, null, 2));
+});
+
+test('a font family nobody provides is a warning, and one with an @font-face is not', async () => {
+  const { report } = await runJson([fixture('missing-assets'), '--only', 'fonts']);
+  const fonts = report.findings.filter((f) => f.check === 'fonts');
+  assert.ok(fonts.some((f) => /Ghost Sans/.test(f.message)), JSON.stringify(fonts));
+  assert.ok(!fonts.some((f) => /Brand Sans/.test(f.message)), JSON.stringify(fonts));
+});

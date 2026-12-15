@@ -38,6 +38,8 @@ Exit code is 1 when there is an error, so it can gate a release or a client hand
 | Check | What it catches |
 | --- | --- |
 | `forms` | A form with no `action` and no script that sends anything. A handler that validates and shows "Thank you" but never POSTs. Fields with no `name`. Inputs with no label. |
+| `assets-refs` | A stylesheet, script, image, favicon, media file or `url()` inside a stylesheet that points at a file missing from the build, resolved relative to the file that references it. This is the fault that ships most often: a font path that works on one route and 404s on another. |
+| `fonts` | A `font-family` a page asks for that nothing provides: no `@font-face`, no hosted stylesheet carrying it, not a system face. A missing face does not 404; it silently falls back, which is worse. |
 | `rtl` | Arabic, Hebrew, Persian or Urdu pages without `dir`, and physical CSS (`margin-left`, `text-align: left`, `left:`) that breaks when the layout mirrors. Missing Arabic-capable fonts. |
 | `links` | Internal links that 404, `href="#"` dead ends, insecure `http://` links from an https page. |
 | `assets` | A missing URL that answers 200 (a soft 404, the most common way a site hides its own broken links), missing `robots.txt`, `sitemap.xml`, favicon. |
@@ -50,6 +52,7 @@ A form that states out loud that it is a demo ("design study: nothing is transmi
 ## What it does not do
 
 - It reads the HTML the server sends. On a site built entirely by JavaScript, run `--render` to render each page in headless Chrome first.
+- `assets-refs` verifies against a folder of built files completely; against a live URL it only checks the assets it already fetched, because it does not spider every image.
 - External links are not fetched by default, so it stays fast and does not hammer other people's servers.
 - The RTL check is a heuristic over CSS text. It finds physical properties; it cannot tell you a specific component looks wrong. Look at the page.
 - The form check is static analysis of the page and its scripts. It proves a form *can* send somewhere, not that the endpoint works. Send yourself a test submission before you call a form done.
@@ -86,7 +89,7 @@ shipcheck https://example.com --render
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `--only <list>` | all | Comma-separated checks: `forms,rtl,links,assets,meta,images,html` |
+| `--only <list>` | all | Comma-separated checks: `forms,assets-refs,fonts,rtl,links,assets,meta,images,html` |
 | `--max-pages <n>` | 25 | How many pages to crawl |
 | `--render` | off | Render each page in headless Chrome before checking (needs Chrome installed) |
 | `--json` | off | Print one JSON object |

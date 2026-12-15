@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Brand Sans";
+  src: url("../fonts/brand.woff2") format("woff2");
+  font-display: swap;
+}
+body { font-family: "Brand Sans", system-ui, sans-serif; }
+.ghost { font-family: "Ghost Sans", serif; }

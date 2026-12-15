@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- New `assets-refs` check: every stylesheet, script, image, favicon, media file and `url()` inside a stylesheet must resolve, relative to the file that references it, to something in the build. This is the class of fault that passes a screenshot, a link check and an eyeball, and only shows up as a 404 in a server log.
+- New `fonts` check: a font family a page asks for must be provided by an `@font-face`, a hosted stylesheet, or be a system face. A missing face fails silently as a fallback, so it is a warning, not an error.
+- 11 tests, including a fixture whose stylesheet points at a font that is not in the build.
+
+
 ## 0.1.0
 
 First release.

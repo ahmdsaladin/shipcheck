@@ -4,13 +4,15 @@ import { loadSite } from '../lib/loader.js';
 import { runChecks } from '../lib/checks.js';
 import { printConsole, toJson, toHtml, summarize } from '../lib/report.js';
 
-const HELP = `shipcheck 0.1.0 - pre-ship checks for static sites
+const HELP = `shipcheck 0.2.0 - pre-ship checks for static sites
 
 Usage
   shipcheck <url|dir> [options]
 
 Checks
   forms   can every form actually deliver? (action, fetch, XHR, sendBeacon, mailto)
+  assets-refs  every stylesheet, script, image and CSS url() resolves relative to the file that references it
+  fonts   every font family a page asks for is provided (@font-face, hosted stylesheet, or a system face)
   rtl     right-to-left pages: dir, logical properties, Arabic fonts
   links   internal links resolve; no dead href="#"; no insecure links from https
   assets  real 404 status, robots.txt, sitemap.xml, favicon
@@ -61,7 +63,7 @@ async function main() {
     return 0;
   }
   if (opts.version) {
-    process.stdout.write('0.1.0\n');
+    process.stdout.write('0.2.0\n');
     return 0;
   }
   if (!opts.target) {
